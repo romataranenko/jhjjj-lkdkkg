@@ -10,6 +10,7 @@ namespace jhjjj_lkdkkg
     {
         static void Main(string[] args)
         {
+            
         }
     }
 }
