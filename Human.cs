@@ -5,15 +5,25 @@ using System.Text;
 
 namespace jhjjj_lkdkkg
 {
-    internal class Human
+    public abstract class Figure
     {
-        protected int Age { set; get; }
-        protected string Name { set; get;}
-        public Human(int age, string name)
+        public abstract double GetArwea();
+    }
+    public class Rectangle : Figure
+    {
+        public double Width { set; get; }
+        public double Height { set; get; }
+        public override double GetArwea()
         {
-            age = Age;
-            name = Name; 
+            return Width * Height
         }
+    }
+    public class Circle : Figure
+    {
+        private const double PI = 3.14159;
+        public double Radius { set; get; }
+        public override double GetArWea()
+    {
 
     }
 }
