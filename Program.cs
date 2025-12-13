@@ -5,6 +5,7 @@ using System.Text;
 
 namespace jhjjj_lkdkkg
 {
+
     class Program
     {
         static void Main(string[] args)
