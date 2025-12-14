@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.IO;
 
 namespace jhjjj_lkdkkg
 {
@@ -9,6 +10,15 @@ namespace jhjjj_lkdkkg
     {
         static void Main(string[] args)
         {
+            try
+            {
+                string text = File.ReadAllText("C:\\Users\\StudentMKA\\Documents\\hjvf\\всё нормально.docx");
+                Console.WriteLine(text);
+            }catch(UnauthorizedAccessException ex)
+            {
+                Console.WriteLine("Нет прав на окрытья файла");
+            }
+
         }
     }
 }
