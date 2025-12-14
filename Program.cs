@@ -12,7 +12,7 @@ namespace jhjjj_lkdkkg
         {
             try
             {
-                string text = File.ReadAllText("C:\\Users\\StudentMKA\\Documents\\hjvf\\всё нормально.docx");
+                File.AppendAllText("всё нормально.docx","Hello word");
                 Console.WriteLine(text);
             }catch(UnauthorizedAccessException ex)
             {
