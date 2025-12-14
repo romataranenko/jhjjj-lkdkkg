@@ -1,33 +1,40 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace jhjjj_lkdkkg
 {
     class Program
     {
-        static void Main(string[] args)
-        {
-            try
+        
+            static void Main(string[] args)
             {
-                int age = -5;
-                if( age<0)
+                
+                int[] numbers = new int[5] { 10, 20, 30, 40, 50 };
+               
+
+                try
                 {
-                    throw new AccessViolationException ("Возрост неможет быть отрецательным");
+                    
+                    int index = int.Parse(Console.ReadLine());
+
+                    // Выводим элемент массива по введенному индексу
+                    Console.WriteLine($"Элемент массива по индексу {index}: {numbers[index]}");
                 }
-                //код который может вызвать ошибку
-            } catch (DivideByZeroException ex)
-            {
-                //обработка исключений
-                Console.WriteLine(ex.Source);
-            } catch    
-            {
-                Console.WriteLine("неизвестная ошибка");
-            } finally
-            {
-                Console.WriteLine("операция выполнена");
+                catch (IndexOutOfRangeException)
+                {
+                    Console.WriteLine("Ошибка: Индекс выходит за границы массива!");
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Ошибка: Введено недопустимое значение. Пожалуйста, введите целое число.");
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Произошла ошибка: {ex.Message}");
+                }
             }
-        }
     }
 }
