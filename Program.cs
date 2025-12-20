@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.IO;
+using System.CodeDom;
 
 namespace jhjjj_lkdkkg
 {
@@ -12,13 +13,40 @@ namespace jhjjj_lkdkkg
         {
             try
             {
-                File.AppendAllText("всё нормально.docx","Hello word");
-                Console.WriteLine(text);
-            }catch(UnauthorizedAccessException ex)
+                streamWriter = new StreamWriter(
+                    "всё нормально.docx",
+                        append: false,
+                        encoding: Encoding.UTF8
+
+                streamWriter.WriteLine("Hello!");
+                streamWriter.WriteLine("C#");
+                Console.WriteLine(" Данные успешно записаны");
+            }
+            catch (UnauthorizedAccessException ex)
             {
-                Console.WriteLine("Нет прав на окрытья файла");
+                Console.WriteLine(ex.Message);
+            }
+            catch (FileNotFoundException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (IOException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Неизвестная ошибка");
             }
 
+            finally
+            {
+                if(streamWriter != null)
+            {
+                    streamWriter.Close();
+                }
+            }
+
+            }
         }
     }
-}
