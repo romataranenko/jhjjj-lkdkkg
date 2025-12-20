@@ -13,11 +13,7 @@ namespace jhjjj_lkdkkg
         {
             try
             {
-                streamWriter = new StreamWriter(
-                    "всё нормально.docx",
-                        append: false,
-                        encoding: Encoding.UTF8
-
+                uint(StreamWriter streamWriter = new StreamWriter(filePath))
                 streamWriter.WriteLine("Hello!");
                 streamWriter.WriteLine("C#");
                 Console.WriteLine(" Данные успешно записаны");
@@ -41,12 +37,12 @@ namespace jhjjj_lkdkkg
 
             finally
             {
-                if(streamWriter != null)
-            {
+                if (streamWriter != null)
+                {
                     streamWriter.Close();
                 }
             }
-
-            }
+            
         }
     }
+}
